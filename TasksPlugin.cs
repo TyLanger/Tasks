@@ -29,7 +29,7 @@ namespace Tasks {
             MODNAME = "Tasks",
             AUTHOR = "Solrun",
             GUID = "com." + AUTHOR + "." + MODNAME,
-            VERSION = "1.2.4";
+            VERSION = "1.2.5";
 
         public static TasksPlugin instance;
 
@@ -1274,23 +1274,23 @@ namespace Tasks {
                 //PickupCatalog.GetPickupDef(rewards[rewardIndex].item).itemIndex
                 // old version
                 //playerCharacterMasters[playerNum].inventory.GiveItem(rewards[(int)task].item.itemIndex, rewards[(int)task].numItems);
-                playerCharacterMasters[playerNum].inventory.GiveItem(PickupCatalog.GetPickupDef(rewards[(int)task].item).itemIndex, rewards[(int)task].numItems);
+                playerCharacterMasters[playerNum].inventory.GiveItemPermanent(PickupCatalog.GetPickupDef(rewards[(int)task].item).itemIndex, rewards[(int)task].numItems);
                 //PickupCatalog.GetPickupDef(rewards[(int)task].item).itemIndex
 
                 // show text in chat
                 PickupDef pickDef = PickupCatalog.GetPickupDef(rewards[(int)task].item);
 
                 // i think it uses your current num of that item, it doesn't care how many you get at once so you don't have to pass it in
-                typeof(GenericPickupController).InvokeMethod("SendPickupMessage", GetPlayerCharacterMaster(playerNum), rewards[(int)task].item);// (CharacterMaster master, PickupIndex pickupIndex)
+                GenericPickupController.SendPickupMessage(GetPlayerCharacterMaster(playerNum), new UniquePickup(rewards[(int)task].item));
 
             } else if (rewards[(int)task].type == RewardType.TempItem) {
                 // old version
                 //playerCharacterMasters[playerNum].inventory.GiveItem(rewards[(int)task].item.itemIndex, rewards[(int)task].numItems);
-                playerCharacterMasters[playerNum].inventory.GiveItem(PickupCatalog.GetPickupDef(rewards[(int)task].item).itemIndex, rewards[(int)task].numItems);
+                playerCharacterMasters[playerNum].inventory.GiveItemPermanent(PickupCatalog.GetPickupDef(rewards[(int)task].item).itemIndex, rewards[(int)task].numItems);
 
                 PickupDef pickDef = PickupCatalog.GetPickupDef(rewards[(int)task].item);
 
-                typeof(GenericPickupController).InvokeMethod("SendPickupMessage", GetPlayerCharacterMaster(playerNum), rewards[(int)task].item);
+                GenericPickupController.SendPickupMessage(GetPlayerCharacterMaster(playerNum), new UniquePickup(rewards[(int)task].item));
 
                 // remove these items later
                 // Record what items to remove
